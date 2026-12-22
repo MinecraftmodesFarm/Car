@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: zimnee-shosse
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: GAME_PASSWORD
+        sync: false
